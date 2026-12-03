@@ -14,10 +14,15 @@ side) inside a single 60-second wall-clock budget.
 - Exact line solving: enumerate every placement consistent with a row/column
   clue and the cells already known, intersect to fix forced cells, iterate to
   a fixed point.
-- Search: when line solving stalls, branch on the most constrained unknown
-  cell with propagation (constraint propagation + backtracking), plus
-  probing where it pays.
-- Deterministic: two runs on the same set write byte-identical outputs.
+- Belief propagation: exact per-line marginals via weighted forward–backward
+  DP over placements, combined across rows and columns, iterated to
+  convergence.
+- Agreement decimation: fix the most biased cells in batches (ladder
+  200 → 50 → 25, restarting smaller when a batch is poisoned), re-propagate
+  after each round; backtrack decimated cells on contradiction, with an exact
+  endgame search for the remaining core.
+- Deterministic: two runs on the same set write byte-identical outputs; all
+  budgets are counted in work, never wall-clock.
 
 ## Run locally
 
